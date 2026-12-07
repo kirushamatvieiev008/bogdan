@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ендермен — Minecraft</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle, #24113e, #080510 70%);
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+header h1 {
+    font-size: 65px;
+    color: #d49aff;
+    text-shadow: 0 0 25px #a34cff;
+}
+
+header p {
+    margin-top: 15px;
+    color: #c8b6dd;
+    font-size: 18px;
+}
+
+.scene {
+    height: 400px;
+    max-width: 900px;
+    margin: auto;
+    border: 1px solid #783bb0;
+    border-radius: 20px;
+    background: #100a1d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 40px #7c36b955;
+}
+
+/* Портал */
+
+.portal {
+    position: absolute;
+    width: 180px;
+    height: 280px;
+    border: 3px solid #b65cff;
+    border-radius: 50%;
+    box-shadow: 0 0 30px #a34cff;
+    animation: portal 2s infinite alternate;
+}
+
+@keyframes portal {
+    from {
+        transform: scale(1);
+        opacity: .4;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/* Ендермен */
+
+.ender {
+    position: relative;
+    z-index: 2;
+    width: 90px;
+    transition: opacity .4s, filter .4s;
+    filter: drop-shadow(0 0 15px #a34cff);
+}
+
+.head {
+    width: 75px;
+    height: 75px;
+    background: #08070d;
+    margin: auto;
+    border: 1px solid #49305e;
+    position: relative;
+}
+
+.eyes {
+    position: absolute;
+    top: 33px;
+    left: 9px;
+    width: 57px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.eyes span {
+    width: 20px;
+    height: 7px;
+    background: #e4a0ff;
+    box-shadow: 0 0 12px #c45cff;
+}
+
+.body {
+    width: 52px;
+    height: 105px;
+    background: #08070d;
+    margin: 5px auto;
+    border: 1px solid #49305e;
+}
+
+.legs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.legs span {
+    width: 18px;
+    height: 55px;
+    background: #08070d;
+    border: 1px solid #49305e;
+}
+
+/* Частинки */
+
+.particle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #c77aff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #c77aff;
+    animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-25px);
+        opacity: .2;
+    }
+}
+
+.controls {
+    text-align: center;
+    padding: 30px;
+}
+
+button {
+    background: linear-gradient(90deg, #7934bd, #bd63ff);
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #a34cff;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 35px #bd63ff;
+}
+
+#message {
+    margin-top: 20px;
+    color: #d8b9ff;
+    min-height: 24px;
+}
+
+.info {
+    max-width: 900px;
+    margin: 20px auto 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 15px;
+}
+
+.card {
+    background: #171024;
+    border: 1px solid #593778;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.card h2 {
+    color: #d49aff;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #c8bfd9;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #82758f;
+}
+
+/* Анімація телепортації */
+
+.vanish {
+    opacity: 0;
+    filter: blur(15px);
+    transform: scale(.2);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ЕНДЕРМЕН</h1>
+    <p>Таємничий мандрівник із виміру Енду</p>
+</header>
+
+<main>
+
+<section class="scene" id="scene">
+
+    <div class="portal"></div>
+
+    <div class="ender" id="ender">
+
+        <div class="head">
+            <div class="eyes">
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="body"></div>
+
+        <div class="legs">
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+
+    <span class="particle" style="left:18%;top:30%"></span>
+    <span class="particle" style="left:75%;top:22%"></span>
+    <span class="particle" style="left:28%;top:75%"></span>
+    <span class="particle" style="left:83%;top:68%"></span>
+
+</section>
+
+<div class="controls">
+
+    <button id="teleport">
+        ТЕЛЕПОРТУВАТИ ЕНДЕРМЕНА
+    </button>
+
+    <p id="message">
+        Натисни кнопку, щоб Ендермен телепортувався!
+    </p>
+
+</div>
+
+<section class="info">
+
+    <div class="card">
+        <h2>Хто він?</h2>
+        <p>
+            Ендермен — високий темний моб
+            із довгими руками та фіолетовими очима.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Телепортація</h2>
+        <p>
+            Він може миттєво переміщатися
+            на інше місце, залишаючи фіолетові частинки.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Де живе?</h2>
+        <p>
+            Ендерменів можна зустріти
+            в різних вимірах Minecraft,
+            особливо в загадковому Краї.
+        </p>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    Сайт про Ендермена • Minecraft
+</footer>
+
+<script>
+
+const ender = document.getElementById("ender");
+const message = document.getElementById("message");
+const scene = document.getElementById("scene");
+const button = document.getElementById("teleport");
+
+let busy = false;
+
+button.addEventListener("click", () => {
+
+    if (busy) return;
+
+    busy = true;
+
+    message.textContent = "Пш-ш-ш! Ендермен телепортується...";
+
+    ender.classList.add("vanish");
+
+    setTimeout(() => {
+
+        const maxX = scene.clientWidth / 2 - 100;
+        const maxY = scene.clientHeight / 2 - 130;
+
+        const x = (Math.random() * 2 - 1) * maxX;
+        const y = (Math.random() * 2 - 1) * maxY;
+
+        ender.style.transform =
+            `translate(${x}px, ${y}px)`;
+
+        ender.classList.remove("vanish");
+
+        message.textContent =
+            "Ендермен телепортувався!";
+
+        busy = false;
+
+    }, 550);
+
+});
+
+</script>
+
+</body>
+</html>
+
+
